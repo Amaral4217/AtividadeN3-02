@@ -1,0 +1,734 @@
+/* =========================
+BYTEZEN - STYLE.CSS REVISADO
+Projeto: Front-end Design Engineering - ADS 2026.1
+========================= */
+
+/* =========================
+RESET / BASE
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Arial, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#081120;
+    color:#ffffff;
+}
+
+section{
+    padding:80px 8%;
+    scroll-margin-top:90px;
+}
+
+section h2{
+    font-size:40px;
+    text-align:center;
+    margin-bottom:50px;
+}
+
+p{
+    line-height:1.7;
+}
+
+a{
+    text-decoration:none;
+}
+
+/* Evita que elementos antigos do AOS fiquem invisíveis caso ainda existam no HTML */
+[data-aos]{
+    opacity:1 !important;
+    transform:none !important;
+}
+
+/* =========================
+NAVBAR
+========================= */
+
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px 8%;
+    background:rgba(2,8,20,.75);
+    backdrop-filter:blur(12px);
+    z-index:1000;
+}
+
+.logo h2{
+    color:#00BFFF;
+    letter-spacing:3px;
+    font-size:22px;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:26px;
+}
+
+nav a{
+    color:#ffffff;
+    font-weight:500;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#00BFFF;
+}
+
+.btn-nav{
+    background:#00BFFF;
+    padding:12px 25px;
+    border-radius:30px;
+    color:#ffffff;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn-nav:hover{
+    background:#0099cc;
+    transform:translateY(-3px);
+}
+
+/* =========================
+BOTÕES
+========================= */
+
+.btn{
+    display:inline-block;
+    background:#00BFFF;
+    padding:15px 32px;
+    border-radius:40px;
+    color:#ffffff;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#0099cc;
+    transform:translateY(-5px);
+}
+
+.btn-outline{
+    display:inline-block;
+    padding:15px 30px;
+    border-radius:40px;
+    border:1px solid rgba(255,255,255,.25);
+    color:#ffffff;
+    font-weight:bold;
+    transition:.3s;
+    background:transparent;
+}
+
+.btn-outline:hover{
+    border-color:#00BFFF;
+    color:#00BFFF;
+    transform:translateY(-5px);
+}
+
+/* =========================
+HERO
+========================= */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:130px 8% 60px;
+    position:relative;
+    overflow:hidden;
+    background:
+    radial-gradient(circle at 78% 42%, rgba(0,191,255,.12), transparent 28%),
+    linear-gradient(90deg, #020814 0%, #041126 45%, #020814 100%);
+}
+
+.hero-container{
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    align-items:center;
+    gap:50px;
+}
+
+.hero-text{
+    max-width:650px;
+}
+
+.hero-badge{
+    display:inline-block;
+    margin-bottom:20px;
+    padding:10px 18px;
+    border:1px solid rgba(0,191,255,.45);
+    border-radius:30px;
+    color:#00BFFF;
+    font-size:14px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    background:rgba(0,191,255,.08);
+}
+
+.hero h1{
+    font-size:64px;
+    line-height:1.1;
+    margin-bottom:20px;
+    color:#ffffff;
+}
+
+.hero h1 span{
+    color:#00BFFF;
+    display:block;
+}
+
+.hero p{
+    font-size:19px;
+    color:#c8d6e5;
+    margin-bottom:35px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+/* Logo holográfica integrada ao fundo */
+.hero-visual{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:500px;
+    overflow:visible;
+}
+
+.hero-logo-box{
+    position:relative;
+    width:590px;
+    height:500px;
+    background:transparent;
+    border:none;
+    box-shadow:none;
+    overflow:visible;
+}
+
+.hero-logo-box::before{
+    content:"";
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:520px;
+    height:520px;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    background:radial-gradient(
+        circle,
+        rgba(0,191,255,.28) 0%,
+        rgba(0,191,255,.12) 35%,
+        transparent 72%
+    );
+    filter:blur(50px);
+    z-index:0;
+}
+
+.hero-logo-box::after{
+    content:"";
+    position:absolute;
+    inset:-55px;
+    background:url("../images/logo.png") center/contain no-repeat;
+    z-index:1;
+    opacity:.88;
+    mix-blend-mode:screen;
+    filter:
+    drop-shadow(0 0 25px rgba(0,191,255,.55))
+    drop-shadow(0 0 80px rgba(0,191,255,.25));
+    -webkit-mask-image:radial-gradient(
+        ellipse at center,
+        black 0%,
+        black 38%,
+        rgba(0,0,0,.70) 52%,
+        transparent 88%
+    );
+    mask-image:radial-gradient(
+        ellipse at center,
+        black 0%,
+        black 38%,
+        rgba(0,0,0,.70) 52%,
+        transparent 62%
+    );
+}
+
+.hero-features{
+    margin-top:50px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.feature-box{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:18px;
+    padding:20px;
+    box-shadow:0 0 20px rgba(0,191,255,.06);
+}
+
+.feature-box i{
+    font-size:28px;
+    color:#00BFFF;
+}
+
+.feature-box h4{
+    color:#ffffff;
+    margin-bottom:6px;
+    font-size:16px;
+}
+
+.feature-box p{
+    margin:0;
+    font-size:14px;
+    color:#b8c7d9;
+    line-height:1.4;
+}
+
+/* =========================
+CARDS / GRIDS GERAIS
+========================= */
+
+.cards,
+.valores{
+    width:100%;
+    max-width:1200px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+    gap:30px;
+    justify-content:center;
+    align-items:stretch;
+}
+
+.card{
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.08);
+    box-shadow:0 0 20px rgba(0,191,255,.10);
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 30px rgba(0,191,255,.30);
+}
+
+/* =========================
+SOBRE
+========================= */
+
+.sobre p{
+    text-align:center;
+    max-width:900px;
+    margin:0 auto;
+}
+
+.valores{
+    margin-top:50px;
+}
+
+/* =========================
+SERVIÇOS
+========================= */
+
+.servicos .cards{
+    grid-template-columns:repeat(4, 1fr);
+    gap:25px;
+    max-width:1200px;
+}
+
+.servicos .card{
+    min-height:230px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.servicos i{
+    font-size:50px;
+    color:#00BFFF;
+    margin-bottom:20px;
+}
+
+.servicos h3{
+    margin-bottom:15px;
+}
+
+/* =========================
+DIFERENCIAIS
+========================= */
+
+.diferenciais i{
+    font-size:50px;
+    color:#00BFFF;
+    margin-bottom:20px;
+}
+
+/* =========================
+NÚMEROS
+========================= */
+
+.numeros .card{
+    min-height:150px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.numeros h1{
+    font-size:50px;
+    color:#00BFFF;
+    margin-bottom:10px;
+}
+
+/* =========================
+PORTFÓLIO
+========================= */
+
+.portfolio .cards{
+    grid-template-columns:repeat(auto-fit, minmax(300px, 450px));
+    justify-content:center;
+}
+
+.portfolio img{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+
+.portfolio .card{
+    overflow:hidden;
+}
+
+/* =========================
+GALERIA
+========================= */
+
+.imagens{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+    gap:20px;
+    max-width:1200px;
+    margin:0 auto;
+}
+
+.imagens img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:15px;
+    transition:.5s;
+}
+
+.imagens img:hover{
+    transform:scale(1.05);
+}
+
+/* =========================
+DEPOIMENTOS
+========================= */
+
+.depoimentos .cards{
+    grid-template-columns:repeat(auto-fit, minmax(280px, 350px));
+    justify-content:center;
+}
+
+.depoimentos .card{
+    min-height:180px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+    line-height:1.8;
+}
+
+/* =========================
+BLOG
+========================= */
+
+.blog .card{
+    line-height:1.8;
+}
+
+/* =========================
+FAQ
+========================= */
+
+.pergunta{
+    max-width:1000px;
+    margin:0 auto 20px;
+    background:#111c2e;
+    padding:30px;
+    border-radius:15px;
+    cursor:pointer;
+    border:1px solid rgba(255,255,255,.06);
+}
+
+.pergunta h3{
+    color:#00BFFF;
+    margin-bottom:10px;
+}
+
+.pergunta p{
+    display:none;
+    margin-top:15px;
+    color:#d7d7d7;
+}
+
+.pergunta.ativo p{
+    display:block;
+}
+
+/* =========================
+CONTATO
+========================= */
+
+form{
+    max-width:700px;
+    margin:0 auto;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+input,
+textarea{
+    padding:20px;
+    border:none;
+    border-radius:15px;
+    background:#111c2e;
+    color:#ffffff;
+    outline:none;
+}
+
+input:focus,
+textarea:focus{
+    box-shadow:0 0 0 2px rgba(0,191,255,.35);
+}
+
+textarea{
+    height:150px;
+    resize:vertical;
+}
+
+button{
+    background:#00BFFF;
+    border:none;
+    padding:18px;
+    border-radius:15px;
+    color:#ffffff;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#0099cc;
+    transform:translateY(-5px);
+}
+
+/* =========================
+MAPA
+========================= */
+
+iframe{
+    border-radius:20px;
+}
+
+/* =========================
+FOOTER / REDES
+========================= */
+
+footer{
+    background:#050d18;
+    padding:50px 8%;
+    text-align:center;
+}
+
+footer h2{
+    color:#00BFFF;
+    margin-bottom:20px;
+}
+
+footer p{
+    color:#aaaaaa;
+    margin-top:10px;
+}
+
+.redes{
+    margin-top:20px;
+}
+
+.redes a{
+    text-decoration:none;
+    color:inherit;
+}
+
+.redes i{
+    font-size:28px;
+    margin:0 10px;
+    color:#00BFFF;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.redes i:hover{
+    transform:translateY(-5px);
+}
+
+/* =========================
+BOTÃO FLUTUANTE WHATSAPP
+========================= */
+
+.whatsapp{
+    position:fixed;
+    right:30px;
+    bottom:30px;
+    width:70px;
+    height:70px;
+    background:#25D366;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:35px;
+    color:#ffffff;
+    text-decoration:none;
+    z-index:1000;
+    box-shadow:0 0 20px rgba(37,211,102,.50);
+    transition:.3s;
+}
+
+.whatsapp:hover{
+    transform:translateY(-5px);
+}
+
+/* =========================
+RESPONSIVIDADE
+========================= */
+
+@media(max-width:1100px){
+    .hero-container{
+        grid-template-columns:1fr;
+    }
+
+    .hero-text{
+        max-width:100%;
+        text-align:center;
+    }
+
+    .hero-buttons{
+        justify-content:center;
+    }
+
+    .hero h1{
+        font-size:52px;
+    }
+
+    .hero-features{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:1000px){
+    .servicos .cards{
+        grid-template-columns:repeat(2, 1fr);
+    }
+}
+
+@media(max-width:900px){
+    nav ul{
+        display:none;
+    }
+
+    nav{
+        padding:16px 6%;
+    }
+
+    section h2{
+        font-size:32px;
+    }
+
+    .btn-nav{
+        padding:10px 18px;
+        font-size:14px;
+    }
+}
+
+@media(max-width:700px){
+    section{
+        padding:70px 6%;
+    }
+
+    .hero{
+        padding:120px 6% 50px;
+    }
+
+    .hero h1{
+        font-size:40px;
+    }
+
+    .hero p{
+        font-size:17px;
+    }
+
+    .hero-features{
+        grid-template-columns:1fr;
+    }
+
+    .hero-logo-box{
+        width:100%;
+        height:330px;
+    }
+
+    .whatsapp{
+        width:60px;
+        height:60px;
+        font-size:30px;
+        right:20px;
+        bottom:20px;
+    }
+}
+
+@media(max-width:600px){
+    .servicos .cards{
+        grid-template-columns:1fr;
+    }
+
+    .portfolio .cards{
+        grid-template-columns:1fr;
+    }
+
+    .imagens{
+        grid-template-columns:1fr;
+    }
+}
